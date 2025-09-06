@@ -1,0 +1,14 @@
+# Apparatus CLI Requirements
+# Install with: pip install -r apparatus_cli_requirements.txt
+
+# Core async HTTP client
+aiohttp>=3.8.0
+
+# Beautiful terminal output
+rich>=13.0.0
+
+# Optional: Enhanced terminal features
+# prompt_toolkit>=3.0.0  # For advanced input handling
+
+# MCP Memory Integration (uses same aiohttp session)
+# Note: MCP client is imported from apparatus/ directory - no additional deps needed

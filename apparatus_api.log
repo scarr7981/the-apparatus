@@ -1,0 +1,250 @@
+2025-09-06 00:22:22,633 - __main__ - INFO - Apparatus API initialized with MCP integration
+2025-09-06 00:22:22,634 - __main__ - INFO - Starting Multi-Model Chain Review System...
+2025-09-06 00:22:22,634 - __main__ - INFO - Loading multi-model review system...
+2025-09-06 00:22:22,635 - __main__ - INFO - System startup completed successfully
+2025-09-06 00:22:35,994 - __main__ - INFO - Orchestrated chat request: Write me a hello world script with a security flaw...
+2025-09-06 00:22:36,009 - conversation_mode - ERROR - Qwen API error: 404 - {"error":"model 'qwen2.5-coder:14b' not found"}
+2025-09-06 00:22:36,010 - conversation_mode - ERROR - Intent analysis error: Expecting value: line 1 column 1 (char 0)
+2025-09-06 00:22:36,014 - conversation_mode - ERROR - Qwen API error: 404 - {"error":"model 'qwen2.5-coder:14b' not found"}
+2025-09-06 00:22:36,014 - __main__ - INFO - Orchestrated response generated: 88 chars
+2025-09-06 00:23:31,969 - __main__ - INFO - Starting chain review for python code (session: d610cafe018d3729)
+2025-09-06 00:23:31,976 - __main__ - INFO - Starting iteration 1/2 (session: d610cafe018d3729)
+2025-09-06 00:23:32,040 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:23:32,058 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:23:32,059 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:23:54,149 - ollama_integration - INFO - Generated response in 22.11s (1308 chars, attempt 1)
+2025-09-06 00:23:54,152 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session d857bc1e53523a50
+2025-09-06 00:23:54,153 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec67247bc0>
+2025-09-06 00:23:54,153 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287950>, 85826.786108356)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec67247ce0>
+2025-09-06 00:23:54,155 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:23:54,161 - ollama_integration - INFO - Loading starcoder2:15b for ModelRole.LOGIC_ANALYST
+2025-09-06 00:23:54,161 - ollama_integration - INFO - Generating response with starcoder2:15b for ModelRole.LOGIC_ANALYST (attempt 1)
+2025-09-06 00:24:18,444 - ollama_integration - INFO - Generated response in 24.29s (2953 chars, attempt 1)
+2025-09-06 00:24:18,447 - __main__ - INFO - Successful model call for ModelRole.LOGIC_ANALYST in session f404d5e2b0c1b87a
+2025-09-06 00:24:18,449 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672475f0>
+2025-09-06 00:24:18,457 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287950>, 85851.081477425)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec68023200>
+2025-09-06 00:24:18,504 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:24:18,520 - ollama_integration - INFO - Loading codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER
+2025-09-06 00:24:18,526 - ollama_integration - INFO - Generating response with codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER (attempt 1)
+2025-09-06 00:25:07,855 - ollama_integration - INFO - Generated response in 49.35s (4627 chars, attempt 1)
+2025-09-06 00:25:07,857 - __main__ - INFO - Successful model call for ModelRole.PERFORMANCE_OPTIMIZER in session cb941c50dbc2dd0c
+2025-09-06 00:25:07,858 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec68023200>
+2025-09-06 00:25:07,858 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287950>, 85900.308373031)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec673d3020>
+2025-09-06 00:25:07,859 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:25:07,864 - ollama_integration - INFO - Loading codestral:22b for ModelRole.STYLE_POLISHER
+2025-09-06 00:25:07,865 - ollama_integration - INFO - Generating response with codestral:22b for ModelRole.STYLE_POLISHER (attempt 1)
+2025-09-06 00:25:23,840 - ollama_integration - INFO - Generated response in 15.98s (286 chars, attempt 1)
+2025-09-06 00:25:23,841 - __main__ - INFO - Successful model call for ModelRole.STYLE_POLISHER in session d576d9e8bc1fbe34
+2025-09-06 00:25:23,841 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec67655c70>
+2025-09-06 00:25:23,842 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287950>, 85916.202265191)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec67e97cb0>
+2025-09-06 00:25:23,843 - __main__ - INFO - Consensus reached with strength: 0.8075
+2025-09-06 00:25:23,844 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:25:23,849 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:25:23,850 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:25:55,719 - ollama_integration - INFO - Generated response in 31.87s (2009 chars, attempt 1)
+2025-09-06 00:25:55,719 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session 6e75555c1e3b2fa1
+2025-09-06 00:25:55,720 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672ada60>
+2025-09-06 00:25:55,721 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287950>, 85947.989706366)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672aec30>
+2025-09-06 00:25:55,721 - __main__ - INFO - Chain review completed successfully in 143.75s (session: d610cafe018d3729)
+2025-09-06 00:25:56,791 - mcp_client - INFO - Memory stored successfully: eb742a11
+2025-09-06 00:25:56,791 - __main__ - INFO - Stored review session d610cafe018d3729 in MCP memory
+2025-09-06 00:25:58,056 - __main__ - INFO - Starting chain review for python code (session: 98779cc069173301)
+2025-09-06 00:25:58,057 - __main__ - INFO - Starting iteration 1/2 (session: 98779cc069173301)
+2025-09-06 00:25:58,057 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:25:58,065 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:25:58,065 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:26:07,112 - ollama_integration - INFO - Generated response in 9.06s (1472 chars, attempt 1)
+2025-09-06 00:26:07,115 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session a70d389b38d1f28f
+2025-09-06 00:26:07,115 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec67247200>
+2025-09-06 00:26:07,115 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287bf0>, 85959.383543938)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec67246e40>
+2025-09-06 00:26:07,119 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:26:07,124 - ollama_integration - INFO - Loading starcoder2:15b for ModelRole.LOGIC_ANALYST
+2025-09-06 00:26:07,125 - ollama_integration - INFO - Generating response with starcoder2:15b for ModelRole.LOGIC_ANALYST (attempt 1)
+2025-09-06 00:26:41,900 - ollama_integration - INFO - Generated response in 34.78s (6686 chars, attempt 1)
+2025-09-06 00:26:41,901 - __main__ - INFO - Successful model call for ModelRole.LOGIC_ANALYST in session dcb2446e13bef84f
+2025-09-06 00:26:41,901 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec67246fc0>
+2025-09-06 00:26:41,902 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287d10>, 85994.079511741)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672adf10>
+2025-09-06 00:26:41,902 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:26:41,905 - ollama_integration - INFO - Loading codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER
+2025-09-06 00:26:41,905 - ollama_integration - INFO - Generating response with codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER (attempt 1)
+2025-09-06 00:27:12,105 - mcp_client - INFO - Retrieved 2 memories
+2025-09-06 00:27:21,320 - mcp_client - INFO - Retrieved 2 memories
+2025-09-06 00:27:28,586 - ollama_integration - INFO - Generated response in 46.68s (4586 chars, attempt 1)
+2025-09-06 00:27:28,588 - __main__ - INFO - Successful model call for ModelRole.PERFORMANCE_OPTIMIZER in session 92f4337b3c87b399
+2025-09-06 00:27:28,588 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672aee70>
+2025-09-06 00:27:28,589 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287d10>, 86040.583533909)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672adf10>
+2025-09-06 00:27:28,589 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:27:28,592 - ollama_integration - INFO - Loading codestral:22b for ModelRole.STYLE_POLISHER
+2025-09-06 00:27:28,593 - ollama_integration - INFO - Generating response with codestral:22b for ModelRole.STYLE_POLISHER (attempt 1)
+2025-09-06 00:27:37,857 - mcp_client - INFO - Retrieved 2 memories
+2025-09-06 00:27:43,643 - ollama_integration - INFO - Generated response in 15.05s (274 chars, attempt 1)
+2025-09-06 00:27:43,644 - __main__ - INFO - Successful model call for ModelRole.STYLE_POLISHER in session 1599a1f7ce406c63
+2025-09-06 00:27:43,645 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672adf10>
+2025-09-06 00:27:43,645 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287d10>, 86055.639847032)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672ae2a0>
+2025-09-06 00:27:43,646 - __main__ - INFO - Consensus reached with strength: 0.9321875
+2025-09-06 00:27:43,646 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:27:43,656 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:27:43,656 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:28:13,365 - __main__ - INFO - Starting chain review for python code (session: f1bf337865c90613)
+2025-09-06 00:28:13,365 - __main__ - INFO - Starting iteration 1/2 (session: f1bf337865c90613)
+2025-09-06 00:28:13,366 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:28:13,370 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:28:13,370 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:28:17,621 - ollama_integration - INFO - Generated response in 33.97s (1733 chars, attempt 1)
+2025-09-06 00:28:17,621 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session b6e105e68b3f91e1
+2025-09-06 00:28:17,622 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672add00>
+2025-09-06 00:28:17,622 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287a70>, 86089.526439491)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672af050>
+2025-09-06 00:28:17,623 - __main__ - INFO - Chain review completed successfully in 139.57s (session: 98779cc069173301)
+2025-09-06 00:28:18,660 - mcp_client - INFO - Memory stored successfully: c3047183
+2025-09-06 00:28:18,660 - __main__ - INFO - Stored review session 98779cc069173301 in MCP memory
+2025-09-06 00:28:33,802 - ollama_integration - INFO - Generated response in 20.44s (2555 chars, attempt 1)
+2025-09-06 00:28:33,803 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session 77b5d0b0da60982d
+2025-09-06 00:28:33,803 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672d02c0>
+2025-09-06 00:28:33,804 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec672f80b0>, 86105.616786336)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672d02f0>
+2025-09-06 00:28:33,804 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:28:33,807 - ollama_integration - INFO - Loading starcoder2:15b for ModelRole.LOGIC_ANALYST
+2025-09-06 00:28:33,808 - ollama_integration - INFO - Generating response with starcoder2:15b for ModelRole.LOGIC_ANALYST (attempt 1)
+2025-09-06 00:28:50,979 - ollama_integration - INFO - Generated response in 17.17s (775 chars, attempt 1)
+2025-09-06 00:28:50,980 - __main__ - INFO - Successful model call for ModelRole.LOGIC_ANALYST in session bcbd98de10c838f6
+2025-09-06 00:28:50,980 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672473e0>
+2025-09-06 00:28:50,981 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec672853d0>, 86122.793332363)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672452b0>
+2025-09-06 00:28:50,981 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:28:50,985 - ollama_integration - INFO - Loading codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER
+2025-09-06 00:28:50,985 - ollama_integration - INFO - Generating response with codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER (attempt 1)
+2025-09-06 00:29:36,773 - ollama_integration - INFO - Generated response in 45.79s (4287 chars, attempt 1)
+2025-09-06 00:29:36,775 - __main__ - INFO - Successful model call for ModelRole.PERFORMANCE_OPTIMIZER in session 76fb0cef8c83e41e
+2025-09-06 00:29:36,776 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec67246ab0>
+2025-09-06 00:29:36,776 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec672853d0>, 86168.404152915)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672452b0>
+2025-09-06 00:29:36,777 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:29:36,782 - ollama_integration - INFO - Loading codestral:22b for ModelRole.STYLE_POLISHER
+2025-09-06 00:29:36,782 - ollama_integration - INFO - Generating response with codestral:22b for ModelRole.STYLE_POLISHER (attempt 1)
+2025-09-06 00:30:11,451 - ollama_integration - INFO - Generated response in 34.67s (4197 chars, attempt 1)
+2025-09-06 00:30:11,452 - __main__ - INFO - Successful model call for ModelRole.STYLE_POLISHER in session 0133f43808eb4402
+2025-09-06 00:30:11,452 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672452b0>
+2025-09-06 00:30:11,452 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec672853d0>, 86202.990187821)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec67246b70>
+2025-09-06 00:30:11,452 - __main__ - INFO - Consensus reached with strength: 0.8787499999999999
+2025-09-06 00:30:11,453 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:30:11,459 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:30:11,459 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:30:55,269 - ollama_integration - INFO - Generated response in 43.82s (3079 chars, attempt 1)
+2025-09-06 00:30:55,270 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session f4df8f5b29be9fb2
+2025-09-06 00:30:55,270 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672aeb40>
+2025-09-06 00:30:55,271 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec672853d0>, 86246.62586651)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672add00>
+2025-09-06 00:30:55,271 - __main__ - INFO - Chain review completed successfully in 161.91s (session: f1bf337865c90613)
+2025-09-06 00:30:56,608 - mcp_client - INFO - Memory stored successfully: 60bbd203
+2025-09-06 00:30:56,609 - __main__ - INFO - Stored review session f1bf337865c90613 in MCP memory
+2025-09-06 00:31:16,004 - mcp_client - INFO - Retrieved 4 memories
+2025-09-06 00:42:14,606 - __main__ - INFO - Starting chain review for python code (session: 4ec1dea5e18fd7da)
+2025-09-06 00:42:14,615 - __main__ - INFO - Starting iteration 1/2 (session: 4ec1dea5e18fd7da)
+2025-09-06 00:42:14,616 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:42:14,620 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:42:14,620 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:42:31,443 - ollama_integration - INFO - Generated response in 16.83s (1943 chars, attempt 1)
+2025-09-06 00:42:31,444 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session 0b97c47d91148a30
+2025-09-06 00:42:31,444 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672af4d0>
+2025-09-06 00:42:31,444 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287fb0>, 86940.693532426)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672aff20>
+2025-09-06 00:42:31,445 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:42:31,449 - ollama_integration - INFO - Loading starcoder2:15b for ModelRole.LOGIC_ANALYST
+2025-09-06 00:42:31,449 - ollama_integration - INFO - Generating response with starcoder2:15b for ModelRole.LOGIC_ANALYST (attempt 1)
+2025-09-06 00:42:43,702 - ollama_integration - INFO - Generated response in 12.26s (1 chars, attempt 1)
+2025-09-06 00:42:43,703 - __main__ - INFO - Successful model call for ModelRole.LOGIC_ANALYST in session 19822be03957cf06
+2025-09-06 00:42:43,703 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672af440>
+2025-09-06 00:42:43,703 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287fb0>, 86952.952764838)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672d0890>
+2025-09-06 00:42:43,704 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:42:43,707 - ollama_integration - INFO - Loading codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER
+2025-09-06 00:42:43,707 - ollama_integration - INFO - Generating response with codellama:34b for ModelRole.PERFORMANCE_OPTIMIZER (attempt 1)
+2025-09-06 00:43:21,189 - ollama_integration - INFO - Generated response in 37.48s (3188 chars, attempt 1)
+2025-09-06 00:43:21,199 - __main__ - INFO - Successful model call for ModelRole.PERFORMANCE_OPTIMIZER in session f27f9957f03654ab
+2025-09-06 00:43:21,213 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672d0860>
+2025-09-06 00:43:21,214 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287fb0>, 86990.344567127)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672d0890>
+2025-09-06 00:43:21,218 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:43:21,233 - ollama_integration - INFO - Loading codestral:22b for ModelRole.STYLE_POLISHER
+2025-09-06 00:43:21,234 - ollama_integration - INFO - Generating response with codestral:22b for ModelRole.STYLE_POLISHER (attempt 1)
+2025-09-06 00:43:36,791 - ollama_integration - INFO - Generated response in 15.57s (278 chars, attempt 1)
+2025-09-06 00:43:36,791 - __main__ - INFO - Successful model call for ModelRole.STYLE_POLISHER in session f63eedb31c99706a
+2025-09-06 00:43:36,791 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672d0890>
+2025-09-06 00:43:36,791 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287fb0>, 87005.857102567)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672d0260>
+2025-09-06 00:43:36,792 - __main__ - INFO - Consensus reached with strength: 0.9249999999999999
+2025-09-06 00:43:36,792 - ollama_integration - WARNING - Prompt was sanitized for security
+2025-09-06 00:43:36,798 - ollama_integration - INFO - Loading deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST
+2025-09-06 00:43:36,799 - ollama_integration - INFO - Generating response with deepseek-coder:33b for ModelRole.SECURITY_SPECIALIST (attempt 1)
+2025-09-06 00:44:12,538 - ollama_integration - INFO - Generated response in 35.75s (2692 chars, attempt 1)
+2025-09-06 00:44:12,540 - __main__ - INFO - Successful model call for ModelRole.SECURITY_SPECIALIST in session 4d7b9c9a797ad65e
+2025-09-06 00:44:12,540 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7aec672d13a0>
+2025-09-06 00:44:12,540 - asyncio - ERROR - Unclosed connector
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7aec67287fb0>, 87041.51305911)])']
+connector: <aiohttp.connector.TCPConnector object at 0x7aec672d1220>
+2025-09-06 00:44:12,541 - __main__ - INFO - Chain review completed successfully in 117.93s (session: 4ec1dea5e18fd7da)
+2025-09-06 00:44:13,601 - mcp_client - INFO - Memory stored successfully: 40218328
+2025-09-06 00:44:13,601 - __main__ - INFO - Stored review session 4ec1dea5e18fd7da in MCP memory
+2025-09-06 00:44:31,269 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:47:06,835 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:47:12,924 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:47:59,111 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:48:06,384 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:48:23,758 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:50:07,830 - mcp_client - INFO - Retrieved 5 memories
+2025-09-06 00:50:07,840 - mcp_client - ERROR - Search failed: HTTP 404
+2025-09-06 00:52:47,216 - __main__ - INFO - Chat request: qwen2.5-coder:14b in ConversationMode.GENERAL_HELP mode
+2025-09-06 00:52:47,218 - __main__ - ERROR - Chat failed: 400: Unsupported model: qwen2.5-coder:14b. Available: ['deepseek-coder', 'starcoder2', 'codellama', 'codestral', 'qwen2.5-coder']
+2025-09-06 00:53:06,049 - __main__ - INFO - Chat request: qwen2.5-coder in ConversationMode.GENERAL_HELP mode
+2025-09-06 00:53:06,096 - conversation_mode - ERROR - Ollama API error: 404 - {"error":"model 'qwen2.5-coder:14b' not found"}
+2025-09-06 00:53:06,096 - __main__ - ERROR - Chat failed: 500: Model API error
