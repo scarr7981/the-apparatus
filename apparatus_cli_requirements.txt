@@ -7,6 +7,9 @@ aiohttp>=3.8.0
 # Beautiful terminal output
 rich>=13.0.0
 
+# System monitoring (for status panels)
+psutil>=5.9.0
+
 # Optional: Enhanced terminal features
 # prompt_toolkit>=3.0.0  # For advanced input handling
 

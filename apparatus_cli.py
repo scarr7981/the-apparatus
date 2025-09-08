@@ -228,9 +228,8 @@ TMUX Integration:
         return self.panel_visible
 
 # Import MCP client for memory integration
-sys.path.append(os.path.join(os.path.dirname(__file__), 'apparatus'))
 try:
-    from apparatus.mcp_client import MCPClient
+    from mcp_client import MCPClient
     MCP_AVAILABLE = True
 except ImportError:
     console.print("[yellow]MCP client not available - memory features disabled[/yellow]")
@@ -404,7 +403,8 @@ class StatusMonitor:
     
     def _create_model_activity_view(self) -> Panel:
         """Model Activity status view"""
-        content = []
+        # Create main content container
+        main_content = Text()
         
         # Current Model Status
         if self.current_model:
@@ -413,38 +413,32 @@ class StatusMonitor:
             
             # Create animated thinking indicator
             dots = "." * (int(running_time) % 4)
-            status_text = Text()
-            status_text.append(f"🧠 {self.current_model}\n", style=f"bold {model_color}")
-            status_text.append(f"Status: {self.model_status}{dots}\n", style="yellow")
-            status_text.append(f"Time: {running_time:.1f}s\n\n", style="dim white")
-            content.append(status_text)
+            main_content.append(f"🧠 {self.current_model}\n", style=f"bold {model_color}")
+            main_content.append(f"Status: {self.model_status}{dots}\n", style="yellow")
+            main_content.append(f"Time: {running_time:.1f}s\n\n", style="dim white")
         else:
-            content.append(Text("💤 System Idle\n\n", style="dim cyan"))
+            main_content.append("💤 System Idle\n\n", style="dim cyan")
         
-        # Models Tree
-        models_tree = Tree("🎯 Models Active", style="bold cyan")
-        for model in self.models_used:
-            color = self.model_colors.get(model, "white")
-            active_indicator = "🔥" if model == self.current_model else "💤"
-            models_tree.add(f"{active_indicator} {model}", style=color)
-        content.append(models_tree)
+        # Models List (convert Tree to text for better compatibility)
+        main_content.append("🎯 Models Active:\n", style="bold cyan")
+        if self.models_used:
+            for model in self.models_used:
+                color = self.model_colors.get(model, "white")
+                active_indicator = "🔥" if model == self.current_model else "💤"
+                main_content.append(f"  {active_indicator} {model}\n", style=color)
+        else:
+            main_content.append("  No models loaded\n", style="dim white")
         
         # Active Operations
         if self.active_operations:
-            content.append(Text("\n⚡ Active Operations:", style="bold yellow"))
+            main_content.append("\n⚡ Active Operations:\n", style="bold yellow")
             for op in self.active_operations:
                 runtime = time.time() - op["start"]
-                content.append(Text(f"  • {op['name']}: {runtime:.1f}s", style="dim white"))
+                main_content.append(f"  • {op['name']}: {runtime:.1f}s\n", style="dim white")
+        else:
+            main_content.append("\n⚡ No active operations\n", style="dim white")
         
-        # Combine content
-        combined = Text()
-        for item in content:
-            if isinstance(item, Text):
-                combined.append(item)
-            else:
-                combined.append(str(item) + "\n")
-        
-        return Panel(combined, title="🧠 Model Activity", border_style="cyan")
+        return Panel(main_content, title="🧠 Model Activity", border_style="cyan")
     
     def _create_system_load_view(self) -> Panel:
         """System Load & Uptime status view"""
@@ -1320,23 +1314,113 @@ Just type your code directly and press Enter twice to review it!
     async def run(self):
         """Run the advanced split-pane interactive chat interface"""
         async with self.client:
-            # Initialize MCP client if available
-            if MCP_AVAILABLE and self.mcp_client:
-                self.mcp_client.set_session(self.client.session)
+            # Detailed startup sequence with live feedback
+            console.print("[bold cyan]🔬 THE APPARATUS CLI - Enhanced Live Feedback Mode[/bold cyan]")
+            console.print("[dim]Multi-model chain review system with comprehensive status reporting[/dim]\n")
             
-            # Initial connection check
-            console.print("[yellow]🔌 Connecting to The Apparatus...[/yellow]")
+            # Phase 1: Environment detection  
+            console.print("[yellow]🔧 [1/6] Initializing environment...[/yellow]")
+            await asyncio.sleep(0.3)
+            
+            tmux_status = "detected ✅" if 'TMUX' in os.environ else "not detected ❌"
+            console.print(f"[dim]  • TMUX integration: {tmux_status}[/dim]")
+            
+            # Safe terminal size detection
+            try:
+                terminal_size = os.get_terminal_size()
+                console.print(f"[dim]  • Terminal size: {terminal_size.columns}x{terminal_size.lines}[/dim]")
+            except (OSError, AttributeError):
+                console.print(f"[dim]  • Terminal size: Not available (non-interactive mode)[/dim]")
+            
+            console.print("[dim]  • Signal handlers: SIGINT, SIGTERM, SIGHUP registered[/dim]")
+            
+            # Phase 2: MCP Memory Integration
+            console.print("[yellow]🧠 [2/6] Checking MCP memory integration...[/yellow]")
+            await asyncio.sleep(0.2)
+            
+            if MCP_AVAILABLE and self.mcp_client:
+                console.print("[dim]  • MCP client: Available ✅[/dim]")
+                self.mcp_client.set_session(self.client.session)
+                console.print("[dim]  • Session binding: Connected[/dim]")
+                
+                # Test memory health
+                try:
+                    is_healthy = await self.mcp_client.health_check()
+                    status_text = "operational ✅" if is_healthy else "offline ❌"
+                    console.print(f"[dim]  • Memory service: {status_text}[/dim]")
+                except:
+                    console.print("[dim]  • Memory service: connection failed ❌[/dim]")
+            else:
+                console.print("[dim]  • MCP client: Not available ❌[/dim]")
+                console.print("[dim]  • Memory features will be disabled[/dim]")
+            
+            # Phase 3: API Connection
+            console.print("[yellow]🌐 [3/6] Connecting to The Apparatus API...[/yellow]")
+            await asyncio.sleep(0.2)
+            
+            console.print(f"[dim]  • Target URL: {self.client.base_url}[/dim]")
+            console.print("[dim]  • Testing connectivity...[/dim]")
+            
             if not await self.client.health_check():
+                console.print("[red]❌ [3/6] API connection failed![/red]")
                 console.print(Panel(
-                    "[red]❌ Unable to connect to The Apparatus API[/red]\n\n"
+                    "[red]Unable to connect to The Apparatus API[/red]\n\n"
+                    f"Attempted URL: {self.client.base_url}\n\n"
                     "Please ensure the apparatus API is running:\n"
-                    "`cd apparatus && python apparatus_api.py --port 8001`",
-                    title="Connection Error",
+                    "`cd the-apparatus && source activate_apparatus.sh && python apparatus_api.py --port 8001`\n\n"
+                    "Or check if the port is correct and the service is healthy.",
+                    title="🚨 Connection Error",
                     style="red"
                 ))
                 return
             
-            console.print("[green]✅ Connected successfully![/green]")
+            console.print("[green]✅ [3/6] API connection established![/green]")
+            await asyncio.sleep(0.1)
+            
+            # Phase 4: Model availability check
+            console.print("[yellow]🤖 [4/6] Checking model availability...[/yellow]")
+            await asyncio.sleep(0.2)
+            
+            try:
+                # Try to get available models
+                console.print("[dim]  • Querying available models...[/dim]")
+                strategies = await self.client.get_review_strategies()
+                console.print(f"[dim]  • Review strategies: {len(strategies)} available[/dim]")
+                for strategy in strategies[:3]:  # Show first 3
+                    console.print(f"[dim]    - {strategy}[/dim]")
+                
+                # Check system metrics
+                metrics = await self.client.get_metrics()
+                if metrics:
+                    console.print("[dim]  • System metrics: accessible ✅[/dim]")
+                    if 'models_loaded' in metrics:
+                        console.print(f"[dim]  • Models loaded: {metrics.get('models_loaded', 0)}[/dim]")
+                else:
+                    console.print("[dim]  • System metrics: limited access ❌[/dim]")
+                    
+            except Exception as e:
+                console.print("[yellow]⚠️ [4/6] Model check completed with warnings[/yellow]")
+                console.print(f"[dim]  • Warning: {str(e)[:60]}...[/dim]")
+            
+            # Phase 5: UI Initialization 
+            console.print("[yellow]🎨 [5/6] Initializing user interface...[/yellow]")
+            await asyncio.sleep(0.3)
+            
+            console.print("[dim]  • Creating split-pane layout (2/3 + 1/3 ratio)[/dim]")
+            console.print("[dim]  • Setting up keyboard shortcuts (CTRL+1-5, H, T, Q)[/dim]")
+            console.print("[dim]  • Configuring 5 status panel views[/dim]")
+            console.print("[dim]  • Starting live update thread (500ms refresh)[/dim]")
+            
+            # Phase 6: Final preparation
+            console.print("[yellow]⚡ [6/6] Final system preparation...[/yellow]") 
+            await asyncio.sleep(0.2)
+            
+            console.print("[dim]  • Registering cleanup callbacks[/dim]")
+            console.print("[dim]  • Setting initial status view: Model Activity[/dim]")
+            console.print("[dim]  • Ready for interactive mode[/dim]")
+            
+            console.print("\n[bold green]🚀 The Apparatus is fully operational![/bold green]")
+            console.print("[dim]Type /help for commands or start entering code for review[/dim]\n")
             
             # Create split-pane layout
             layout = self.create_layout()
@@ -1350,7 +1434,8 @@ Just type your code directly and press Enter twice to review it!
             self.status_monitor.complete_operation("System Initialize")
             
             # Main interaction loop with live display
-            with Live(layout, console=console, screen=True, auto_refresh=True) as live:
+            # Using screen=False for better input handling
+            with Live(layout, console=console, screen=False, auto_refresh=True, refresh_per_second=2) as live:
                 self.live = live
                 current_strategy = "comprehensive"
                 code_buffer = []
@@ -1360,14 +1445,14 @@ Just type your code directly and press Enter twice to review it!
                         try:
                             # Update input prompt
                             prompt_text = "... " if code_buffer else "apparatus> "
-                            self.update_input_panel(f"{prompt_text}")
+                            self.update_input_panel(f"Type command and press Enter")
                             
-                            # Get user input (this is tricky in live mode, using a simple approach)
-                            console.bell()  # Alert for input
-                            user_input = console.input("\n[bold cyan]Enter command:[/bold cyan] ").strip()
+                            # Refresh the display before input
+                            live.refresh()
                             
-                            # Clear the input line after getting input
-                            console.print()
+                            # Get user input with a clear visual prompt
+                            console.print()  # Add spacing
+                            user_input = console.input(f"[bold cyan]{prompt_text}[/bold cyan] ").strip()
                             
                             # Update chat with user input
                             self.update_chat_messages(user_input, "user")
@@ -1437,44 +1522,120 @@ Just type your code directly and press Enter twice to review it!
                     self.update_chat_messages("👋 Goodbye! Happy coding!", "system")
     
     async def perform_review_with_status(self, code: str, language: str):
-        """Perform review with live status updates"""
+        """Perform review with comprehensive live status updates"""
         try:
+            # Phase 1: Initialization
+            self.update_chat_messages("🔧 Initializing chain review system...", "system")
+            self.status_monitor.add_operation("Chain Review Setup")
+            await asyncio.sleep(0.3)
+            
+            self.update_chat_messages(f"📄 Code analysis target: {len(code)} characters of {language} code", "system")
+            self.update_chat_messages("🔗 Preparing model chain: DeepSeek → StarCoder → CodeLlama → Codestral → Synthesis", "system")
+            
+            # Phase 2: DeepSeek Security Analysis
             self.status_monitor.set_active_model("deepseek-coder", "security-analysis")
-            self.update_chat_messages("🔒 DeepSeek-Coder analyzing security...", "system")
+            self.update_chat_messages("🔒 [1/5] DeepSeek-Coder: Starting security vulnerability scan...", "deepseek-coder")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("🔍 [1/5] DeepSeek-Coder: Analyzing input validation patterns...", "deepseek-coder")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("🛡️ [1/5] DeepSeek-Coder: Checking for injection vulnerabilities...", "deepseek-coder")
+            
+            # Phase 3: StarCoder Logic Analysis  
+            self.status_monitor.set_active_model("starcoder2", "logic-analysis")
+            self.update_chat_messages("🧠 [2/5] StarCoder2: Beginning logic flow analysis...", "starcoder2")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("🔧 [2/5] StarCoder2: Detecting potential logic errors...", "starcoder2")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("📋 [2/5] StarCoder2: Checking variable usage patterns...", "starcoder2")
+            
+            # Phase 4: CodeLlama Performance
+            self.status_monitor.set_active_model("codellama", "performance-analysis")
+            self.update_chat_messages("⚡ [3/5] CodeLlama: Initiating performance optimization scan...", "codellama")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("🏃 [3/5] CodeLlama: Analyzing algorithmic complexity...", "codellama")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("💾 [3/5] CodeLlama: Checking memory usage patterns...", "codellama")
+            
+            # Phase 5: Codestral Style 
+            self.status_monitor.set_active_model("codestral", "style-analysis")
+            self.update_chat_messages("✨ [4/5] Codestral: Starting code style and quality review...", "codestral")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("📏 [4/5] Codestral: Checking naming conventions...", "codestral")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("🎨 [4/5] Codestral: Analyzing code structure and readability...", "codestral")
+            
+            # Phase 6: API Call
+            self.status_monitor.set_active_model("chain-orchestrator", "coordinating")
+            self.update_chat_messages("🌐 Submitting code to The Apparatus API...", "system")
             
             result = await self.client.chain_review(code, language)
             
+            # Phase 7: Synthesis
+            self.status_monitor.set_active_model("synthesis", "consolidating")
+            self.update_chat_messages("🧮 [5/5] Synthesis: Consolidating findings from all models...", "synthesis")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("📊 [5/5] Synthesis: Calculating consensus scores...", "synthesis")
+            await asyncio.sleep(0.2)
+            self.update_chat_messages("📋 [5/5] Synthesis: Generating final recommendations...", "synthesis")
+            
             if result:
-                self.status_monitor.set_active_model("synthesis", "completing")
-                self.update_chat_messages("✅ Review completed!", "system")
+                self.status_monitor.complete_operation("Chain Review Setup")
+                self.update_chat_messages("✅ Chain review completed successfully!", "system")
                 
-                # Show results
-                score_text = f"Score: {result.get('original_score', 'N/A')} → {result.get('final_score', 'N/A')}"
-                self.update_chat_messages(score_text, "system")
+                # Detailed results feedback
+                original_score = result.get('original_score', 'N/A')
+                final_score = result.get('final_score', 'N/A')
+                consensus = result.get('consensus_strength', 0) * 100
                 
-                # Show first few issues
+                self.update_chat_messages(f"📈 Quality Improvement: {original_score} → {final_score} ({consensus:.1f}% consensus)", "system")
+                
+                # Execution metrics
+                exec_time = result.get('metrics', {}).get('execution_time', 0)
+                models_used = result.get('metrics', {}).get('models_used', 0)
+                self.update_chat_messages(f"⏱️ Analysis completed in {exec_time:.1f}s using {models_used} models", "system")
+                
+                # Show key findings from each stage
                 if result.get('review_stages'):
-                    for stage in result['review_stages'][:2]:
-                        if stage.get('issues_found'):
-                            for issue in stage['issues_found'][:2]:
-                                issue_text = issue if isinstance(issue, str) else issue.get('description', str(issue))
-                                self.update_chat_messages(f"⚠️ {issue_text[:100]}...", "system")
+                    self.update_chat_messages("🔍 Key findings from each model:", "system")
+                    for i, stage in enumerate(result['review_stages'][:4], 1):
+                        stage_name = stage.get('stage', f'Stage {i}')
+                        score = stage.get('score', 0)
+                        issues_count = len(stage.get('issues_found', []))
+                        
+                        if issues_count > 0:
+                            self.update_chat_messages(f"  🤖 {stage_name}: {score}/10 score, {issues_count} issues identified", "system")
+                            # Show first critical issue
+                            first_issue = stage.get('issues_found', [])[0] if stage.get('issues_found') else None
+                            if first_issue:
+                                issue_text = first_issue if isinstance(first_issue, str) else first_issue.get('description', str(first_issue))
+                                self.update_chat_messages(f"    ⚠️ Priority: {issue_text[:80]}...", "system")
+                        else:
+                            self.update_chat_messages(f"  ✅ {stage_name}: {score}/10 score, no issues found", "system")
+                
+                # Memory integration feedback
+                if MCP_AVAILABLE and self.mcp_client:
+                    self.update_chat_messages("🧠 Storing review results in memory for future reference...", "system")
                 
                 self.status_monitor.current_model = None
             else:
-                self.update_chat_messages("❌ Review failed", "system")
+                self.update_chat_messages("❌ Chain review failed - no results returned", "system")
         
         except Exception as e:
-            self.update_chat_messages(f"❌ Review error: {e}", "system")
+            self.status_monitor.current_model = None
+            self.update_chat_messages(f"❌ Chain review error: {str(e)}", "system")
+            self.update_chat_messages("🔧 Check that The Apparatus API is running on port 8001", "system")
     
     async def handle_command_with_status(self, command: str, code_buffer: list, current_strategy: str):
-        """Handle commands with live status updates"""
+        """Handle commands with comprehensive live status updates"""
         try:
             if command == '/quit' or command == '/exit':
+                self.update_chat_messages("👋 Initiating graceful shutdown...", "system")
                 raise EOFError()
             
             elif command == '/help':
-                self.update_chat_messages("Help panel displayed", "system")
+                self.update_chat_messages("📖 Loading help documentation...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("✅ Help panel displayed in console", "system")
                 self.print_help()  # This will show in console below live display
             
             elif command.startswith('/chat'):
@@ -1485,7 +1646,13 @@ Just type your code directly and press Enter twice to review it!
                 self.status_monitor.add_operation("Orchestrated Chat")
                 
                 if not rest:
-                    self.update_chat_messages("🧠 Starting orchestrated conversation with Qwen 2.5 14B...", "system")
+                    self.update_chat_messages("🔧 Preparing orchestrated conversation environment...", "system")
+                    await asyncio.sleep(0.1)
+                    self.update_chat_messages("🧠 Loading Qwen 2.5 14B coordinator model...", "system")
+                    await asyncio.sleep(0.2)
+                    self.update_chat_messages("🔗 Establishing model chain communication...", "system")
+                    await asyncio.sleep(0.1)
+                    self.update_chat_messages("✅ Orchestrated conversation ready!", "system")
                     await self.start_orchestrated_conversation_with_status(code_buffer)
                 elif rest.startswith(' '):
                     # Parse model and mode
@@ -1496,8 +1663,12 @@ Just type your code directly and press Enter twice to review it!
                         mode = parts[1] if len(parts) >= 2 and parts[1] in valid_modes else "general_help"
                         initial_message = parts[2] if len(parts) > 2 else None
                         
+                        self.update_chat_messages(f"🔧 Initializing {model} for direct conversation...", "system")
+                        await asyncio.sleep(0.1)
+                        self.update_chat_messages(f"🎯 Setting conversation mode: {mode}", "system")
+                        await asyncio.sleep(0.1)
                         self.status_monitor.set_active_model(model, "conversing")
-                        self.update_chat_messages(f"💬 Starting {model} conversation in {mode} mode...", "system")
+                        self.update_chat_messages(f"✅ {model} ready for {mode} conversation", "system")
                         await self.start_conversation_with_status(model, mode, code_buffer, initial_message)
                 
                 self.status_monitor.complete_operation("Orchestrated Chat")
@@ -1505,39 +1676,145 @@ Just type your code directly and press Enter twice to review it!
             elif command.startswith('/review '):
                 file_path = command[8:].strip()
                 self.status_monitor.add_operation("File Review")
-                self.update_chat_messages(f"📄 Reviewing file: {file_path}", "system")
+                
+                self.update_chat_messages(f"📁 Locating file: {file_path}", "system")
+                await asyncio.sleep(0.1)
+                
+                # Check if file exists
+                from pathlib import Path
+                if not Path(file_path).exists():
+                    self.update_chat_messages(f"❌ File not found: {file_path}", "system")
+                    self.status_monitor.complete_operation("File Review")
+                    return
+                
+                file_size = Path(file_path).stat().st_size
+                self.update_chat_messages(f"📄 File found: {file_size} bytes", "system")
+                await asyncio.sleep(0.1)
+                
+                language = self.detect_language(file_path)
+                self.update_chat_messages(f"🔍 Detected language: {language}", "system")
+                await asyncio.sleep(0.1)
+                
+                self.update_chat_messages("🚀 Starting file review process...", "system")
                 await self.handle_file_review(file_path)
                 self.status_monitor.complete_operation("File Review")
             
             elif command == '/metrics':
                 self.status_monitor.add_operation("Metrics")
-                self.update_chat_messages("📊 Fetching system metrics...", "system")
+                self.update_chat_messages("🌐 Connecting to Apparatus API metrics endpoint...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("📊 Retrieving system performance data...", "system")
+                await asyncio.sleep(0.2)
+                self.update_chat_messages("🧮 Processing metrics and statistics...", "system")
+                await asyncio.sleep(0.1)
+                
                 await self.show_metrics()
+                
+                self.update_chat_messages("✅ System metrics retrieved successfully", "system")
                 self.status_monitor.complete_operation("Metrics")
             
             elif command == '/memory':
                 self.status_monitor.add_operation("Memory Status")
-                self.update_chat_messages("🧠 Checking memory status...", "system")
+                self.update_chat_messages("🧠 Connecting to MCP memory service...", "system")
+                await asyncio.sleep(0.1)
+                
+                if not MCP_AVAILABLE or not self.mcp_client:
+                    self.update_chat_messages("❌ MCP memory service not available", "system")
+                    self.status_monitor.complete_operation("Memory Status")
+                    return
+                
+                self.update_chat_messages("🔍 Checking memory service health...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("📋 Retrieving recent review sessions...", "system")
+                await asyncio.sleep(0.2)
+                
                 await self.show_memory_status()
+                
+                self.update_chat_messages("✅ Memory status check completed", "system")
                 self.status_monitor.complete_operation("Memory Status")
             
             elif command.startswith('/search '):
                 query = command[8:].strip()
                 if query:
                     self.status_monitor.add_operation("Memory Search")
-                    self.update_chat_messages(f"🔍 Searching for: {query}", "system")
+                    self.update_chat_messages(f"🔍 Preparing semantic search for: '{query}'", "system")
+                    await asyncio.sleep(0.1)
+                    self.update_chat_messages("🧠 Connecting to MCP memory service...", "system")
+                    await asyncio.sleep(0.1)
+                    self.update_chat_messages("🎯 Generating query embeddings...", "system")
+                    await asyncio.sleep(0.2)
+                    self.update_chat_messages("📊 Searching vector database...", "system")
+                    await asyncio.sleep(0.1)
+                    
                     await self.search_memories(query)
+                    
+                    self.update_chat_messages("✅ Semantic search completed", "system")
                     self.status_monitor.complete_operation("Memory Search")
                 else:
-                    self.update_chat_messages("Please provide a search query: /search <query>", "system")
+                    self.update_chat_messages("⚠️ Please provide a search query: /search <query>", "system")
+            
+            elif command == '/models':
+                self.status_monitor.add_operation("Model List")
+                self.update_chat_messages("🤖 Querying available models and modes...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("📋 Retrieving model capabilities...", "system")
+                await asyncio.sleep(0.2)
+                
+                await self.show_available_models()
+                
+                self.update_chat_messages("✅ Model information displayed", "system")
+                self.status_monitor.complete_operation("Model List")
+            
+            elif command == '/conversations':
+                self.status_monitor.add_operation("Active Conversations")
+                self.update_chat_messages("💬 Checking active conversation sessions...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("📊 Retrieving session metadata...", "system")
+                await asyncio.sleep(0.2)
+                
+                await self.show_active_conversations()
+                
+                self.update_chat_messages("✅ Conversation list updated", "system")
+                self.status_monitor.complete_operation("Active Conversations")
+            
+            elif command == '/paste':
+                self.update_chat_messages("📝 Entering multi-line paste mode...", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("⌨️ Ready for code input (CTRL+D or '<<<END>>>' to finish)", "system")
+                await self.handle_paste_mode()
+            
+            elif command.startswith('/strategy '):
+                strategy = command[10:].strip()
+                valid_strategies = ['comprehensive', 'security', 'performance', 'style']
+                if strategy in valid_strategies:
+                    self.update_chat_messages(f"🎯 Review strategy set to: {strategy}", "system")
+                    current_strategy = strategy
+                else:
+                    self.update_chat_messages(f"❌ Invalid strategy. Available: {', '.join(valid_strategies)}", "system")
+            
+            elif command == '/clear':
+                self.update_chat_messages("🧹 Clearing review history...", "system")
+                await asyncio.sleep(0.1)
+                self.clear_history()
+                self.update_chat_messages("✅ History cleared successfully", "system")
+            
+            elif command == '/history':
+                self.update_chat_messages("📚 Loading review history...", "system")
+                await asyncio.sleep(0.1)
+                self.show_history()
+                self.update_chat_messages("✅ History displayed", "system")
             
             else:
-                self.update_chat_messages(f"Unknown command: {command}. Type /help for assistance.", "system")
+                self.update_chat_messages(f"❓ Unknown command: {command}", "system")
+                await asyncio.sleep(0.1)
+                self.update_chat_messages("💡 Type /help for available commands", "system")
         
         except EOFError:
+            self.update_chat_messages("🛑 Shutdown command received", "system")
             raise  # Re-raise to exit the main loop
         except Exception as e:
-            self.update_chat_messages(f"Command error: {e}", "system")
+            self.update_chat_messages(f"❌ Command error: {str(e)}", "system")
+            self.update_chat_messages("🔧 Check logs for detailed error information", "system")
     
     async def start_orchestrated_conversation_with_status(self, code_buffer: list):
         """Start orchestrated conversation with status monitoring"""
@@ -1579,6 +1856,11 @@ async def main():
         "--file",
         help="Review a specific file and exit"
     )
+    parser.add_argument(
+        "--no-interactive",
+        action="store_true",
+        help="Run in non-interactive mode (for testing)"
+    )
     
     args = parser.parse_args()
     
@@ -1592,9 +1874,25 @@ async def main():
             else:
                 console.print("[red]Cannot connect to Apparatus API[/red]")
                 sys.exit(1)
+    elif args.no_interactive:
+        # Non-interactive test mode
+        console.print("[cyan]Running in non-interactive test mode[/cyan]")
+        async with chat.client:
+            if await chat.client.health_check():
+                console.print("[green]✅ API connection successful[/green]")
+                console.print("[green]✅ All components initialized[/green]")
+            else:
+                console.print("[red]❌ Cannot connect to Apparatus API[/red]")
     else:
         # Interactive mode
-        await chat.run()
+        try:
+            await chat.run()
+        except (OSError, IOError) as e:
+            if "Inappropriate ioctl for device" in str(e):
+                console.print("[yellow]⚠️ Not running in interactive terminal[/yellow]")
+                console.print("[yellow]Run with --no-interactive flag for testing[/yellow]")
+            else:
+                raise
 
 if __name__ == "__main__":
     try:

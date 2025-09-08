@@ -4,6 +4,30 @@
 
 The Apparatus now supports both **structured review mode** and **conversational mode**. This guide helps you test both effectively.
 
+## 📦 Model Storage Management
+
+### Configure Custom Storage Path
+```bash
+# Configure model storage location (saves ~58GB of models)
+./setup_model_storage.sh
+```
+
+### Manual Configuration
+```bash
+# Set custom path for Ollama models
+export OLLAMA_MODELS="/path/to/your/models"
+
+# Add to shell profile for persistence
+echo 'export OLLAMA_MODELS="/path/to/your/models"' >> ~/.bashrc
+```
+
+### Model Requirements
+- **deepseek-coder:33b** - ~18GB (Security analysis)
+- **starcoder2:15b** - ~9GB (Logic analysis) 
+- **codellama:34b** - ~19GB (Performance optimization)
+- **codestral:22b** - ~12GB (Style refinement)
+- **Total**: ~58GB
+
 ## 🚀 Quick Start Testing
 
 ### 1. Automated Test Suite
