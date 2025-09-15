@@ -361,7 +361,7 @@ class MultiModelReviewer:
         Provide a security score (1-10) and revised code with security fixes applied.
         """
         
-        # Simulate model call (replace with actual model inference)
+        # Call actual model for inference
         result = await self._call_model(ModelRole.SECURITY_SPECIALIST, prompt)
         
         execution_time = time.time() - start_time
@@ -620,8 +620,8 @@ class MultiModelReviewer:
                 from ollama_integration import OllamaModelManager
                 logger.debug(f"Successfully imported OllamaModelManager for session {session_id}")
             except ImportError as e:
-                logger.warning(f"OllamaModelManager not available: {e}")
-                return self._get_fallback_response(model_role, "Import unavailable")
+                logger.error(f"OllamaModelManager not available: {e}")
+                raise HTTPException(status_code=500, detail="Model manager not available. Ensure Ollama is installed and running.")
             
             # Create manager with timeout
             try:
@@ -651,28 +651,28 @@ class MultiModelReviewer:
                     
                     # Validate parsed result
                     if not self._validate_model_response(parsed):
-                        logger.warning(f"Model response validation failed for {model_role}")
-                        return self._get_fallback_response(model_role, "Response validation failed")
+                        logger.error(f"Model response validation failed for {model_role}")
+                        raise HTTPException(status_code=500, detail="Model response validation failed")
                     
                     logger.info(f"Successful model call for {model_role} in session {session_id}")
                     return parsed
                 else:
                     # Handle model failure
                     error_msg = result.get('error', 'Unknown error')
-                    logger.warning(f"Ollama failed for {model_role} in session {session_id}: {error_msg}")
-                    return self._get_fallback_response(model_role, f"Model failed: {error_msg}")
+                    logger.error(f"Ollama failed for {model_role} in session {session_id}: {error_msg}")
+                    raise HTTPException(status_code=500, detail=f"Model failed: {error_msg}")
                     
             except asyncio.TimeoutError:
                 logger.error(f"Model call timed out for {model_role} in session {session_id}")
-                return self._get_fallback_response(model_role, "Call timed out")
+                raise HTTPException(status_code=504, detail="Model call timed out")
             
             except Exception as manager_error:
                 logger.error(f"Manager error for {model_role} in session {session_id}: {manager_error}")
-                return self._get_fallback_response(model_role, f"Manager error: {str(manager_error)}")
+                raise HTTPException(status_code=500, detail=f"Model manager error: {str(manager_error)}")
             
         except Exception as e:
             logger.error(f"Critical error in _call_model for {model_role} in session {session_id}: {e}")
-            return self._get_fallback_response(model_role, f"Critical error: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"Critical error: {str(e)}")
     
     def _validate_model_response(self, response: Dict[str, Any]) -> bool:
         """Validate model response for security and correctness"""
@@ -704,27 +704,6 @@ class MultiModelReviewer:
             logger.error(f"Response validation error: {e}")
             return False
     
-    def _get_fallback_response(self, model_role: ModelRole, error_reason: str) -> Dict[str, Any]:
-        """Generate secure fallback response"""
-        return {
-            'score': 6,  # Conservative score for fallback
-            'issues': [{
-                'severity': 'low',
-                'description': f'Model {model_role} unavailable - using fallback',
-                'category': 'system'
-            }],
-            'suggestions': [
-                'Consider checking model availability',
-                'Review code manually for critical issues',
-                'Retry analysis when models are available'
-            ],
-            'revised_code': None,
-            'confidence': 0.3,  # Low confidence for fallback
-            'execution_time': 0.1,
-            'fallback': True,
-            'fallback_reason': error_reason,
-            'api_call_successful': False
-        }
 
 # Global reviewer instance (initialized in startup event)
 
@@ -822,18 +801,8 @@ async def chain_review(
                 reviewer._add_to_history(session_id, security_result)
             except Exception as e:
                 logger.error(f"Security scan failed in session {session_id}: {e}")
-                # Create fallback result
-                security_result = ReviewResult(
-                    stage=ReviewStage.SECURITY_SCAN,
-                    model=ModelRole.SECURITY_SPECIALIST,
-                    score=5,
-                    issues_found=[{'severity': 'high', 'description': f'Security scan failed: {str(e)}'}],
-                    suggestions=['Manual security review required'],
-                    confidence=0.1,
-                    execution_time=time.time() - iteration_start,
-                    session_id=session_id
-                )
-                all_results.append(security_result)
+                # Re-raise the exception - no fallback results
+                raise HTTPException(status_code=500, detail=f"Security scan failed: {str(e)}")
             
             if security_result.revised_code:
                 current_code = security_result.revised_code

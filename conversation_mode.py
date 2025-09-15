@@ -174,7 +174,9 @@ class ConversationalAgent:
                 raise HTTPException(status_code=500, detail="Model API error")
                 
             result = response.json()
-            return result.get("response", "I apologize, I couldn't generate a response.")
+            if "response" not in result:
+                raise HTTPException(status_code=500, detail="Invalid model response format")
+            return result["response"]
             
         except requests.exceptions.RequestException as e:
             logger.error(f"Error calling model API: {e}")
@@ -463,14 +465,16 @@ If they need code review or generation, explain how the specialized models can h
             
             if response.status_code != 200:
                 logger.error(f"Qwen API error: {response.status_code} - {response.text}")
-                return "I apologize, but I'm having trouble processing your request right now. Please try again."
+                raise HTTPException(status_code=500, detail=f"Model API error: {response.status_code}")
                 
             result = response.json()
-            return result.get("response", "I apologize, I couldn't generate a response.")
+            if "response" not in result:
+                raise HTTPException(status_code=500, detail="Invalid model response format")
+            return result["response"]
             
         except requests.exceptions.RequestException as e:
             logger.error(f"Error calling Qwen model: {e}")
-            return "I'm having connection issues. Please ensure the Qwen 2.5 14B model is available and try again."
+            raise HTTPException(status_code=500, detail=f"Failed to connect to Qwen model: {str(e)}")
     
     def _build_analysis_context(self, message: str, history: ConversationHistory) -> str:
         """Build context for intent analysis"""

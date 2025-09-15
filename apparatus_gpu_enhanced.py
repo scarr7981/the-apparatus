@@ -66,8 +66,8 @@ class GPUEnhancedMultiModelReviewer(MultiModelReviewer):
     async def _call_model_with_gpu(self, model_role: str, prompt: str, model_type: ModelType) -> Dict[str, Any]:
         """Enhanced model calling with GPU optimization"""
         if not self.gpu_manager:
-            # Fallback to mock response if GPU not available
-            return await super()._call_model(model_role, prompt)
+            # GPU not available - raise error
+            raise HTTPException(status_code=500, detail="GPU manager not available")
             
         try:
             # Get the model from GPU manager
@@ -103,8 +103,8 @@ class GPUEnhancedMultiModelReviewer(MultiModelReviewer):
             
         except Exception as e:
             logger.error(f"❌ GPU model call failed for {model_type}: {e}")
-            # Fallback to mock response
-            return await super()._call_model(model_role, prompt)
+            # Re-raise the exception - no fallback
+            raise HTTPException(status_code=500, detail=f"GPU model call failed: {str(e)}")
     
     def _parse_model_response(self, text: str, model_type: ModelType) -> Dict[str, Any]:
         """Parse model response text into structured format"""

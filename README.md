@@ -1,7 +1,7 @@
 # The Apparatus
 ### Multi-Model Chain Review System for AI-Powered Development
 
-**The Apparatus** is a revolutionary code review and analysis system that orchestrates multiple local LLM models to perform comprehensive, multi-perspective code evaluation. It creates a self-improving development cycle where AI systems review and enhance their own code through specialized model expertise.
+**The Apparatus** is a code review and analysis system that orchestrates multiple local LLM models to perform comprehensive, multi-perspective code evaluation. It creates a self-improving development cycle where AI systems review and enhance their own code through specialized model expertise.
 
 ![The Apparatus CLI](https://img.shields.io/badge/Status-Active%20Development-green)
 ![Python](https://img.shields.io/badge/Python-3.11+-blue)

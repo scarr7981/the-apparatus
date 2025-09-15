@@ -395,8 +395,8 @@ class SimpleApparatusChat:
                     
                     # Default: Chat with Qwen (not code review)
                     elif user_input.strip():
-                        response = await self.client.chat_with_qwen(user_input)
-                        console.print(f"[green]Qwen:[/green] {response}")
+                        response = await self.client.chat_with_model(user_input)
+                        console.print(f"[green]DeepSeek:[/green] {response}")
                     
                     # Empty line - just continue
                     else:
