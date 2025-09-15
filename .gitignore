@@ -167,3 +167,21 @@ poetry.lock
 
 # PEP 582
 __pypackages__/
+
+# Process ID files and runtime files
+*.pid
+.apparatus_api.pid
+.ollama.pid
+
+# Common dotfiles that should be ignored
+.cache/
+.local/
+.config/
+.bash_history
+.zsh_history
+.python_history
+.lesshst
+
+# Editor and development dotfiles
+.editorconfig
+.pre-commit-config.yaml

@@ -112,7 +112,8 @@ start_api() {
     print_msg "$YELLOW" "🚀 Starting API server on port $API_PORT..."
 
     # Start API server in background
-    nohup python apparatus_api.py --port "$API_PORT" > apparatus_api.log 2>&1 &
+    export PYTHONPATH="$PWD/src:$PYTHONPATH"
+    nohup python -m apparatus.api --port "$API_PORT" > apparatus_api.log 2>&1 &
     local api_pid=$!
     echo $api_pid > "$API_PID_FILE"
 

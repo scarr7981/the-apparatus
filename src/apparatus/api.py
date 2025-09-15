@@ -16,10 +16,10 @@ import logging
 import os
 
 # MCP Memory Integration
-from mcp_client import MCPClient, ReviewMemory
+from src.services.mcp_client import MCPClient, ReviewMemory
 
-# Conversation Mode Integration  
-from conversation_mode import (
+# Conversation Mode Integration
+from src.services.conversation import (
     ConversationRequest, ConversationResponse, ConversationMode,
     conversation_manager, qwen_orchestrator
 )
